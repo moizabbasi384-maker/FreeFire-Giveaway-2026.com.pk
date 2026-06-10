@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Fire - Free Diamonds</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    font-family: 'Segoe UI', sans-serif;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .container {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,200,0,0.3);
+    border-radius: 20px;
+    padding: 40px 30px;
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(255,180,0,0.15);
+  }
+  .logo {
+    font-size: 48px;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #FFD700;
+    text-shadow: 0 0 10px rgba(255,215,0,0.5);
+    margin-bottom: 6px;
+  }
+  .subtitle {
+    font-size: 14px;
+    color: #aaa;
+    margin-bottom: 28px;
+  }
+  .diamond-badge {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border: 2px solid #FFD700;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 28px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #FFD700;
+    letter-spacing: 1px;
+  }
+  .diamond-badge span { font-size: 30px; }
+
+  .step { margin-bottom: 22px; text-align: left; }
+  .step label {
+    display: block;
+    font-size: 13px;
+    color: #ccc;
+    margin-bottom: 6px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .step input {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,215,0,0.3);
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+    font-size: 15px;
+    outline: none;
+    transition: border 0.2s;
+  }
+  .step input:focus { border-color: #FFD700; }
+  .step input::placeholder { color: #666; }
+
+  .btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, #FFD700, #FF8C00);
+    color: #000;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: opacity 0.2s, transform 0.1s;
+    margin-top: 4px;
+  }
+  .btn:hover { opacity: 0.9; transform: scale(1.01); }
+  .btn:active { transform: scale(0.98); }
+
+  .result {
+    margin-top: 18px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    display: none;
+  }
+  .result.success {
+    background: rgba(0,200,80,0.15);
+    border: 1px solid #00c850;
+    color: #00e85a;
+  }
+  .result.fail {
+    background: rgba(220,50,50,0.15);
+    border: 1px solid #dc3232;
+    color: #ff5555;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    margin: 24px 0;
+  }
+
+  .note {
+    font-size: 12px;
+    color: #666;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="logo">💎</div>
+  <h1>FREE FIRE DIAMONDS</h1>
+  <p class="subtitle">Official Diamond Redemption Portal</p>
+
+  <div class="diamond-badge">
+    <span>💎</span> Redeem up to <span>10,000</span> Diamonds
+  </div>
+
+  <!-- Step 1: Fake account info -->
+  <div class="step">
+    <label>📧 Enter Any Email (can be fake)</label>
+    <input type="text" id="emailInput" placeholder="e.g. anyemail@example.com">
+  </div>
+  <div class="step">
+    <label>🎮 Free Fire Player ID</label>
+    <input type="text" id="playerInput" placeholder="e.g. 123456789">
+  </div>
+
+  <hr class="divider">
+
+  <!-- Code 1 -->
+  <div class="step">
+    <label>🎟️ Redeem Code 1 <span style="color:#aaa;font-weight:400">(starts with DARRY + numbers)</span></label>
+    <input type="text" id="code1" placeholder="e.g. DARRY1234">
+  </div>
+
+  <!-- Code 2 -->
+  <div class="step">
+    <label>🎟️ Redeem Code 2 <span style="color:#aaa;font-weight:400">(starts with ULLU + numbers)</span></label>
+    <input type="text" id="code2" placeholder="e.g. ULLU5678">
+  </div>
+
+  <button class="btn" onclick="redeemCodes()">🚀 REDEEM DIAMONDS NOW</button>
+
+  <div class="result" id="result"></div>
+
+  <p class="note">⚠️ Each code can only be redeemed once. Codes are case-sensitive.</p>
+</div>
+
+<script>
+  function redeemCodes() {
+    const code1 = document.getElementById('code1').value.trim();
+    const code2 = document.getElementById('code2').value.trim();
+    const resultEl = document.getElementById('result');
+
+    const code1Valid = /^DARRY\d+$/i.test(code1);
+    const code2Valid = /^ULLU\d+$/i.test(code2);
+
+    resultEl.className = 'result';
+    resultEl.style.display = 'none';
+
+    if (!code1 && !code2) {
+      resultEl.style.display = 'block';
+      resultEl.classList.add('fail');
+      resultEl.innerHTML = '❌ Please enter at least one code to redeem.';
+      return;
+    }
+
+    let messages = [];
+    let allValid = true;
+
+    if (code1) {
+      if (code1Valid) {
+        messages.push(`✅ Code 1 <strong>${code1}</strong>: SUCCESSFUL — 5,000 💎 added!`);
+      } else {
+        messages.push(`❌ Code 1 <strong>${code1}</strong>: UNSUCCESSFUL — Invalid code.`);
+        allValid = false;
+      }
+    }
+
+    if (code2) {
+      if (code2Valid) {
+        messages.push(`✅ Code 2 <strong>${code2}</strong>: SUCCESSFUL — 5,000 💎 added!`);
+      } else {
+        messages.push(`❌ Code 2 <strong>${code2}</strong>: UNSUCCESSFUL — Invalid code.`);
+        allValid = false;
+      }
+    }
+
+    resultEl.style.display = 'block';
+    resultEl.classList.add(allValid ? 'success' : 'fail');
+    resultEl.innerHTML = messages.join('<br><br>');
+  }
+</script>
+</body>
+</html>
